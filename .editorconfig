@@ -8,9 +8,5 @@ charset = utf-8
 trim_trailing_whitespace = true
 insert_final_newline = true
 
-[*.py]
-# For isort
-profile = black
-
-[*.{code-snippets,code-workspace,json,yaml,yml}{,.jinja}]
+[*.{json,jsonc,yaml,yml,toml,jinja,j2,code-snippets,code-workspace,tf,tfvars,hcl}]
 indent_size = 2

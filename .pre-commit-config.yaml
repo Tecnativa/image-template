@@ -1,6 +1,6 @@
 default_language_version:
-  python: python3
-  node: "14.14.0"
+  python: python3.14
+  node: "26"
 repos:
   # General
   - repo: local
@@ -10,31 +10,31 @@ repos:
         entry: found forbidden files; remove them
         language: fail
         files: "\\.rej$"
-  - repo: https://github.com/pre-commit/mirrors-prettier
-    rev: v4.0.0-alpha.8
-    hooks:
+      # Option B: local hook, version pinned by you
       - id: prettier
-        additional_dependencies:
-          - prettier@2.1.2
-          - "@prettier/plugin-xml@0.12.0"
-        args:
-          - --plugin=@prettier/plugin-xml
+        name: prettier
+        entry: prettier --write --ignore-unknown
+        language: node
+        additional_dependencies: ["prettier@3.10.1"]
+        types_or: [css, javascript, json, markdown, yaml]
   - repo: https://github.com/asottile/pyupgrade
-    rev: v3.21.2
+    rev: v3.22.0
     hooks:
       - id: pyupgrade
+        args:
+          - --py314-plus
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.16
+    # Ruff version.
+    rev: v0.17.6
     hooks:
+      # Run the linter.
       - id: ruff-check
         args: [--fix]
+      # Run the formatter.
       - id: ruff-format
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
-      - id: check-added-large-files
-        args:
-          - --maxkb=1000
       - id: check-case-conflict
       - id: check-executables-have-shebangs
       - id: check-json

@@ -1,21 +1,7 @@
-name: Linters
+name: Pre commit check
 
-"on":
-  pull_request:
-  push:
-    branches:
-      - main
+on: [push, pull_request]
 
 jobs:
   pre-commit:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - name: Install uv
-        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
-        with:
-          enable-cache: true
-      - name: Install the project
-        run: uv sync --locked --all-extras --dev
-      - name: Run pre-commit
-        run: uv run pre-commit run --show-diff-on-failure --color=always --all-files
+    uses: tecnativa/image-template/.github/workflows/pre-commit.yml@main

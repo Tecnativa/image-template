@@ -1,21 +1,14 @@
-name: Linters
-
+name: Pre commit check
 on:
   pull_request:
   push:
     branches:
       - main
+  workflow_call:
 
 jobs:
-  pre-commit:
+  prek:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - name: Install uv
-        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
-        with:
-          enable-cache: true
-      - name: Install the project
-        run: uv sync --locked --all-extras --dev
-      - name: Run pre-commit
-        run: uv run pre-commit run --show-diff-on-failure --color=always --all-files
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: j178/prek-action@7b101f8338a08d2bd6fdb3625e4e7692428763a3 # v3.1.1
